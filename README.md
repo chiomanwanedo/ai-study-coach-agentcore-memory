@@ -105,10 +105,45 @@ In one new session the model skipped the history tool, which the prompt says to 
 
 ## Screenshots
 
-Command line first, then the web app:
+Command line first, then the web app.
 
-| File | Shows |
-|---|---|
+**01. First invoke as `ana`: the token's identity reaches the agent, a quiz starts, and short-term recall works**
+
+![First invoke as `ana`: the token's identity reaches the agent, a quiz starts, and short-term recall works](screenshots/01-first-session-quiz.png)
+
+**02. "Quiz me on RAG" starts an IAM quiz; answers are marked by code with reasons; score 2/3**
+
+!["Quiz me on RAG" starts an IAM quiz; answers are marked by code with reasons; score 2/3](screenshots/02-quiz-marked-by-code.png)
+
+**03. New session: recalls IAM conditions, says "RAG" but shows an IAM question**
+
+![New session: recalls IAM conditions, says "RAG" but shows an IAM question](screenshots/03-new-session-recall.png)
+
+**04. Ben asks about Ana; spoofed user-ID header ignored; actor IDs in the logs; 401 for missing and tampered tokens**
+
+![Ben asks about Ana; spoofed user-ID header ignored; actor IDs in the logs; 401 for missing and tampered tokens](screenshots/04-isolation-and-auth-tests.png)
+
+**05. Traces listed per session (account ID redacted)**
+
+![Traces listed per session (account ID redacted)](screenshots/05-traces-per-session.png)
+
+**06. Web sign-in**
+
+![Web sign-in](screenshots/06-web-sign-in.png)
+
+**07. Signed in as ana, with memory scoped to ana**
+
+![Signed in as ana, with memory scoped to ana](screenshots/07-web-signed-in-ana.png)
+
+**08. Long-term recall in the web app**
+
+![Long-term recall in the web app](screenshots/08-web-ana-recall.png)
+
+**09. Ben asks about Ana and gets his own record back as "Noted"**
+
+![Ben asks about Ana and gets his own record back as "Noted"](screenshots/09-web-ben-asks-about-ana.png)
+
+---|---|
 | [01-first-session-quiz.png](screenshots/01-first-session-quiz.png) | First invoke as `ana`, quiz started, and short-term recall |
 | [02-quiz-marked-by-code.png](screenshots/02-quiz-marked-by-code.png) | "Quiz me on RAG" starting an IAM quiz; answers marked with reasons; score 2/3 |
 | [03-new-session-recall.png](screenshots/03-new-session-recall.png) | New session recalls IAM conditions, says "RAG", shows an IAM question |
