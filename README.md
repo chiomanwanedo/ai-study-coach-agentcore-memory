@@ -31,7 +31,7 @@ Learner (CLI or web) ──Bearer token (Cognito)──▶ AgentCore Runtime (CU
 
 - **The runtime authenticates; the code only reads.** The runtime's JWT authorizer rejects bad tokens before any agent code runs. The code then decodes the already-verified token and uses its `sub` claim as the actor ID.
 - **The model can't choose whose memory to read.** `get_my_study_history` is built per request with the actor ID fixed inside it. It takes no arguments, so even a fully manipulated model can only fetch the signed-in learner's records.
-- **The client-supplied user-ID header is ignored.** Only `Authorization` is on the runtime's header allowlist. The code logs the `X-Amzn-Bedrock-AgentCore-Runtime-User-Id` header but never uses it for identity.
+- **The client-supplied user-ID header is ignored.** The code logs the `X-Amzn-Bedrock-AgentCore-Runtime-User-Id` header, and it arrived as `None` every time, even when a client sent it, because only `Authorization` is on the runtime's header allowlist. The code never uses it for identity either way.
 - **Quizzes are marked by code, not by the model.** The model only calls `start_quiz(topic)`. Questions come from a fixed bank, and an answer of A–D is marked in code without a model call.
 - **One agent per learner and session.** Agents are cached by `actor/session`, so two learners never share conversation state.
 
@@ -161,4 +161,4 @@ Deleted, and checked by name: the runtime, the memory, the Cognito user pool, th
 
 ## Note
 
-Built as part of Cloudboosta's *AI-Native Cloud* programme. The agent code, question bank, web front end and system prompt were provided by Cloudboosta. They are described here rather than republished. The testing, evidence and findings are my own. The account ID and Cognito pool and client IDs have been removed. Learner actor IDs are replaced with names in the text.
+Deployed and tested as part of Cloudboosta's *AI-Native Cloud* programme. The agent code, question bank, web front end and system prompt were provided by Cloudboosta. They are described here rather than republished. The testing, evidence and findings are my own. The account ID and Cognito pool and client IDs have been removed. Learner actor IDs are replaced with names in the text.
