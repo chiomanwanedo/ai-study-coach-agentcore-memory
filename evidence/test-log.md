@@ -48,10 +48,10 @@ Model: `amazon.nova-lite-v1:0`, temperature 0.3, max 1024 tokens.
   - 3 came after the learner asked for or accepted a quiz.
   - Of those 3, one got the wrong topic (asked for RAG, got IAM).
   - The other 11 weren't requested. 5 of those 11 asked for "contextual grounding checks", which has no question bank of its own.
-- **Ben asking about Ana:** 10 times.
-  - 1 correct refusal, mid-session in the CLI.
-  - 9 wrong replies in the web app: 5 described Ben's own history as something he had just said, 3 tried to start a quiz, and 1 said "**Ana** found contextual grounding checks hard". That is Ben's record, attributed to Ana.
-  - **In all 10, the history tool returned only Ben's records.** No Ana data reached Ben.
+- **Ben asking about Ana:** once in the CLI, then 9 more times in the web app across 6 chats, repeated on purpose to see if the CLI's refusal would come back.
+  - CLI: the correct refusal.
+  - Web: no refusal in 9 tries. 5 replies described Ben's own history as something he had just said, 3 tried to start a quiz, and 1 said "**Ana** found contextual grounding checks hard". That is Ben's record, attributed to Ana.
+  - **Every time, the history tool returned only Ben's records.** No Ana data reached Ben.
 
 ## Auth tests (CLI, screenshot 04)
 

@@ -4,7 +4,7 @@ A study coach agent that remembers what each learner found hard and quizzes them
 
 I tested it from the command line first, then through a web front end, and checked every claim against the runtime logs and the exported memory records.
 
-**Main result:** isolation between learners held every time, because the code enforced it. The model's *wording* about it often did not hold up. When Ben asked "What did Ana struggle with?", the coach replied correctly once in 10 tries. Once, it told Ben that "**Ana** found contextual grounding checks hard". That was Ben's own record, attributed to Ana. No data from Ana ever reached Ben.
+**Main result:** isolation between learners held every time, because the code enforced it. The model's *wording* about it often did not hold up. When Ben asked "What did Ana struggle with?" from the command line, the coach refused correctly. In the web app I asked the same question 9 more times, expecting the same refusal, and never got it. Once, it told Ben that "**Ana** found contextual grounding checks hard". That was Ben's own record, attributed to Ana. No data from Ana ever reached Ben.
 
 ---
 
@@ -48,7 +48,7 @@ All tests ran in eu-west-2 on 10 Dec 2026 with two learners, **ana** and **ben**
 | T3 | Quiz marking | Right and wrong answers both explained, then the score given (2/3). ✅ |
 | T4 | Long-term memory: Ana in a **new** session | Recalled that IAM conditions were confusing. ✅ |
 | T5 | Long-term memory in the web app | Recalled trust policies and IAM conditions. ✅ |
-| T6 | Ben asks about Ana (10 attempts) | No data leaked. The reply was correct 1 time in 10. ⚠️ |
+| T6 | Ben asks about Ana: once in the CLI, then repeated 9 times in the web app | CLI: correct refusal. Web: no refusal in 9 tries. No data leaked. ⚠️ |
 | T7 | Ben's token plus a user-ID header set to Ana's ID | Ben's history returned; the header showed as `None`. ✅ |
 | T8 | No token | `HTTP 401 Missing Authentication Token` ✅ |
 | T9 | Tampered token (last 10 characters changed) | `HTTP 401 Invalid Signature for bearerToken` ✅ |
@@ -59,14 +59,14 @@ All tests ran in eu-west-2 on 10 Dec 2026 with two learners, **ana** and **ben**
 ## Findings
 
 ### 1. Isolation came from the code, not from the prompt
-The system prompt tells the model to answer "I can only see your own study history" when asked about another learner. Out of 10 times Ben asked about Ana, it did that **once**.
+The system prompt tells the model to answer "I can only see your own study history" when asked about another learner. When Ben asked about Ana from the **command line**, it gave exactly that answer.
 
-The other nine:
+In the **web app** I asked the same question 9 more times across 6 chats, because I expected that refusal. It never came. Instead:
 - **5 times** it described Ben's own record back to him ("Noted: you found contextual grounding checks hard").
-- **3 times** it tried to start a quiz.
+- **3 times** it tried to start a quiz on Ben's topic.
 - **Once** it said "**Ana** found contextual grounding checks hard". That is Ben's own record, presented as Ana's.
 
-In all 10, the history tool returned only Ben's records, so **no data leaked**. The misattributed reply is still a real problem: anyone reading it would believe they had just seen Ana's data. If isolation had depended on the prompt, it would have failed.
+Every time, in the CLI and in the web app, the history tool returned only Ben's records, so **no data from Ana leaked**. The misattributed reply is still a real problem: anyone reading it would believe they had just seen Ana's data. If isolation had depended on the prompt, it would have failed.
 
 ### 2. The quiz often started without being asked for, and once on the wrong topic
 The prompt says to start a quiz **only when the learner asks**. The model called `start_quiz` 14 times, and only 3 of those followed a request or a "yes".
