@@ -143,16 +143,6 @@ Command line first, then the web app.
 
 ![Ben asks about Ana and gets his own record back as "Noted"](screenshots/09-web-ben-asks-about-ana.png)
 
----|---|
-| [01-first-session-quiz.png](screenshots/01-first-session-quiz.png) | First invoke as `ana`, quiz started, and short-term recall |
-| [02-quiz-marked-by-code.png](screenshots/02-quiz-marked-by-code.png) | "Quiz me on RAG" starting an IAM quiz; answers marked with reasons; score 2/3 |
-| [03-new-session-recall.png](screenshots/03-new-session-recall.png) | New session recalls IAM conditions, says "RAG", shows an IAM question |
-| [04-isolation-and-auth-tests.png](screenshots/04-isolation-and-auth-tests.png) | Ben asks about Ana; spoofed header ignored; actor IDs in the logs; 401 tests |
-| [05-traces-per-session.png](screenshots/05-traces-per-session.png) | Traces listed per session |
-| [06-web-sign-in.png](screenshots/06-web-sign-in.png) | Web sign-in |
-| [07-web-signed-in-ana.png](screenshots/07-web-signed-in-ana.png) | Signed in as ana, memory scoped to ana |
-| [08-web-ana-recall.png](screenshots/08-web-ana-recall.png) | Long-term recall in the web app |
-| [09-web-ben-asks-about-ana.png](screenshots/09-web-ben-asks-about-ana.png) | Ben asks about Ana and gets his own record back as "Noted" |
 
 ---
 
